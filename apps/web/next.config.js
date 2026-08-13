@@ -2,6 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
+  // Workspace packages ship raw TypeScript from src/ — let Next transpile them.
+  transpilePackages: ["@core/db", "@core/handshake", "@core/pdf", "@core/ui"],
+  // Keep Prisma out of the server bundle so its engine resolves at runtime.
+  experimental: {
+    serverComponentsExternalPackages: ["@prisma/client", "prisma"],
+  },
   typescript: {
     // Phase 0 debt: 65 type errors in legacy smpt-web pages (reports, works,
     // upload/pdf, lib/*) that Phases 1-2 replace. Webpack/syntax errors are
