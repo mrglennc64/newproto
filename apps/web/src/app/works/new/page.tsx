@@ -150,15 +150,14 @@ export default function NewWorkPage() {
       updatedAt: new Date().toISOString()
     }
 
-    // Add to store
-    addWork(newWork)
-
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000))
-
-    setIsSubmitting(false)
-    alert('Work added successfully!')
-    router.push(`/works/${newWork.id}`)
+    try {
+      const created = await addWork(newWork)
+      router.push(`/works/${created.id}`)
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Could not save the work.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (

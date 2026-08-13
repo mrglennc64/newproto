@@ -121,6 +121,60 @@ model AttorneyHandshake {
 }
 
 // ---------------------------------------------------------------------------
+// Works catalog & contract management (SoundProtocol Phase 2)
+// ---------------------------------------------------------------------------
+
+model Work {
+  id             String            @id @default(cuid())
+  title          String
+  isrc           String?           @unique
+  iswc           String?
+  genres         String? // comma-separated (SQLite has no arrays)
+  territories    String? // comma-separated
+  releaseDate    DateTime?
+  durationSec    Int?
+  recordingLabel String?
+  publisher      String?
+  status         String            @default("active") // active | inactive | disputed
+  // Recoupment ledger v0 (deal-level; the Phase 4 escrow contract mirrors this)
+  advanceAmount  Float             @default(0)
+  recoupedAmount Float             @default(0)
+  // Link to a sealed split-sheet session (Digital Handshake)
+  artistSessionId String?
+  contributors   WorkContributor[]
+  contracts      Contract[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model WorkContributor {
+  id        String   @id @default(cuid())
+  workId    String
+  work      Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
+  name      String
+  role      String // writer | composer | producer | performer | publisher
+  share     Float?
+  email     String?
+  ipiNumber String?
+  status    String   @default("pending") // pending | confirmed
+  createdAt DateTime @default(now())
+}
+
+// The "legal input" layer: why a split is what it is, and where it applies.
+model Contract {
+  id            String    @id @default(cuid())
+  workId        String?
+  work          Work?     @relation(fields: [workId], references: [id], onDelete: Cascade)
+  title         String
+  storageUrl    String
+  docHash       String // SHA-256 of the uploaded document bytes
+  territory     String? // e.g. "World", "US", "EU"
+  effectiveDate DateTime?
+  notes         String? // clause/rules summary linked to this work
+  createdAt     DateTime  @default(now())
+}
+
+// ---------------------------------------------------------------------------
 // Generated documents (PDFs) for either flow
 // ---------------------------------------------------------------------------
 
