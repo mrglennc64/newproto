@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@core/db": ["packages/core-db/src/index.ts"],
+      "@core/handshake": ["packages/core-handshake/src/index.ts"],
+      "@core/pdf": ["packages/core-pdf/src/index.ts"],
+      "@core/ui": ["packages/core-ui/src/index.ts"]
+    }
+  }
+}

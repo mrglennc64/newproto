@@ -1,0 +1,138 @@
+// Shared schema for both handshake flows. One database, two apps.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Artist handshake (studio collaboration -> split sheets)
+// ---------------------------------------------------------------------------
+
+model ArtistSession {
+  id              String                     @id @default(cuid())
+  workingTitle    String
+  studio          String?
+  createdByUserId String?
+  sessionCode     String                     @unique
+  status          String                     @default("active") // draft | active | locked | archived
+  participants    ArtistSessionParticipant[]
+  handshakes      ArtistHandshake[]
+  documents       Document[]
+  createdAt       DateTime                   @default(now())
+  updatedAt       DateTime                   @updatedAt
+}
+
+model ArtistSessionParticipant {
+  id             String           @id @default(cuid())
+  sessionId      String
+  session        ArtistSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  legalName      String
+  stageName      String?
+  email          String
+  role           String
+  writerShare    Float?
+  performerShare Float?
+  producerShare  Float?
+  managerEmail   String?
+  lawyerEmail    String?
+  handshake      ArtistHandshake?
+  createdAt      DateTime         @default(now())
+}
+
+model ArtistHandshake {
+  id              String                   @id @default(cuid())
+  sessionId       String
+  session         ArtistSession            @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  participantId   String                   @unique
+  participant     ArtistSessionParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  biometricStatus String
+  signedAt        DateTime?
+  hashAnchor      String
+  payload         String // canonical JSON string (SQLite has no Json type)
+  createdAt       DateTime                 @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Attorney handshake (legal authorization -> Letters of Direction)
+// ---------------------------------------------------------------------------
+
+// Law firm / authorized representative submitting claims.
+model Attorney {
+  id        String         @id @default(cuid())
+  name      String // e.g. "Brashawna Lerae Funderburg, Esq."
+  firm      String // e.g. "Funderburg Law"
+  barNumber String? // e.g. "Georgia Bar #279167"
+  email     String?
+  phone     String?
+  address   String?
+  website   String?
+  cases     AttorneyCase[]
+  createdAt DateTime       @default(now())
+}
+
+model AttorneyCase {
+  id             String              @id @default(cuid())
+  caseRef        String              @unique
+  isrc           String
+  recordingTitle String
+  primaryArtist  String // full credit, e.g. "Kanye West & Lil Pump ft. Adele Givens"
+  performerName  String // claimant common name, e.g. "Kanye West"
+  performerRole  String // e.g. "Featured Performer"
+  share          Float // claimed share %, e.g. 45
+
+  // Richer claimant / asset metadata (for LOD Part 1, Schedule 1, Cover Letter)
+  performerLegalName  String? // e.g. "Kanye Omari West"
+  performerStageName  String? // e.g. "Kanye West"
+  ipiNumbers          String? // e.g. "00335677734 · 00451108296"
+  ipiNote             String? // e.g. "MusicBrainz (two IPIs on file)"
+  claimBasis          String? // statutory cite, e.g. "17 U.S.C. §114(g)(2)"
+
+  // Royalty Status Review fields
+  rsrReviewDate       DateTime?
+  rsrRegistryResult   String? // public-registry search finding
+  rsrCommercialStatus String? // e.g. "2× Platinum (RIAA) — Major commercial hit"
+  rsrCredited         String? // platform-credit observation
+
+  attorneyId String?
+  attorney   Attorney?           @relation(fields: [attorneyId], references: [id])
+  status     String              @default("handshake_pending") // draft | handshake_pending | handshake_complete | filed
+  handshakes AttorneyHandshake[]
+  documents  Document[]
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+}
+
+model AttorneyHandshake {
+  id              String       @id @default(cuid())
+  caseId          String
+  case            AttorneyCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  legalName       String
+  stageName       String?
+  email           String
+  biometricStatus String       @default("pending")
+  signedAt        DateTime?
+  hashAnchor      String?
+  payload         String? // canonical JSON string (SQLite has no Json type)
+  createdAt       DateTime     @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Generated documents (PDFs) for either flow
+// ---------------------------------------------------------------------------
+
+model Document {
+  id              String         @id @default(cuid())
+  caseId          String?
+  case            AttorneyCase?  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  artistSessionId String?
+  artistSession   ArtistSession? @relation(fields: [artistSessionId], references: [id], onDelete: Cascade)
+  // cover_letter | lod_part_1 | schedule_1 | royalty_status_review | ivc | coc_hash | split_sheet | artist_cert
+  type            String
+  storageUrl      String
+  hashAnchor      String?
+  createdAt       DateTime       @default(now())
+}

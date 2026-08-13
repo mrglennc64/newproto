@@ -1,0 +1,22 @@
+.demo-container { max-width: 900px; margin: 32px auto 0; background: #fff; border-radius: 12px; box-shadow: 0 2px 16px #0001; padding: 32px; }
+.live-banner { background: #f0f9ff; border-bottom: 1px solid #bae6fd; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; border-radius: 8px 8px 0 0; margin-bottom: 24px; }
+.live-banner-content { display: flex; align-items: center; gap: 16px; }
+.live-banner-tag { background: #bae6fd; color: #0369a1; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; }
+.demo-header { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: #0F1B3D; }
+.purpose-box { background: #f8fafc; border: 1px solid #e0e7ef; border-radius: 8px; padding: 10px 16px; font-size: 1rem; color: #0F1B3D; }
+.subtitle { color: #0369a1; font-size: 1.1rem; margin: 0; }
+.demo-status { display: flex; align-items: center; gap: 8px; color: #f59e0b; font-weight: 500; }
+.tabs { display: flex; gap: 12px; margin-bottom: 24px; }
+.tabs button { padding: 8px 20px; border-radius: 6px; border: 1px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-weight: 500; cursor: pointer; }
+.tabs button.active { background: #bae6fd; color: #0F1B3D; }
+.main-layout { margin-bottom: 32px; }
+.upload-panel, .blockchain-panel, .payments-panel, .visualization-panel { background: #f8fafc; border-radius: 8px; padding: 24px; margin-bottom: 16px; }
+.upload-section { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.upload-icon { font-size: 2.5rem; color: #0ea5e9; }
+.upload-instructions h3 { margin: 0; font-size: 1.2rem; }
+.file-input { margin-top: 8px; }
+.supported-formats { display: flex; gap: 8px; margin-top: 8px; }
+.format-badge { background: #bae6fd; color: #0369a1; border-radius: 4px; padding: 2px 8px; font-size: 0.95rem; display: flex; align-items: center; gap: 4px; }
+.sample-link { margin-top: 8px; font-size: 0.98rem; }
+.preview-section { margin-top: 18px; }

@@ -1,0 +1,23 @@
+{
+  "name": "soundprotocol",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm -w apps/web run dev",
+    "dev:handshake": "npm -w apps/artist-handshake run dev",
+    "build:web": "npm -w apps/web run build",
+    "build:handshake": "npm -w apps/artist-handshake run build",
+    "build": "npm run build:web && npm run build:handshake",
+    "db:generate": "npm -w packages/core-db run generate",
+    "db:migrate": "npm -w packages/core-db run migrate",
+    "db:studio": "npm -w packages/core-db run studio",
+    "db:seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
