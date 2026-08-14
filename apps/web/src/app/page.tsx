@@ -1,175 +1,290 @@
-
-
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { DollarSign, Zap, Shield, BarChart, Rocket } from 'lucide-react'
 import Link from "next/link"
-import { Navigation } from "@/components/Navigation"
+import {
+  ArrowRight,
+  FileCheck2,
+  Fingerprint,
+  PenTool,
+  Radar,
+  ScrollText,
+  ShieldCheck,
+} from "lucide-react"
+
+// SoundProtocol landing — fronts what is actually live:
+// /finder, /works, /splits, /verify, /recovery. Visual family follows the
+// SMPT seal (silver on black) and usesmpt.com, not the app's internal pages.
+
+const steps = [
+  {
+    n: "01",
+    title: "Find",
+    body: "Scan public registries for your recordings — ISRCs, releases, what exists under your name.",
+    href: "/finder",
+    label: "Royalty finder",
+  },
+  {
+    n: "02",
+    title: "Register",
+    body: "Put the work in your registry: ISRC, contributors, roles, shares.",
+    href: "/works",
+    label: "Works catalog",
+  },
+  {
+    n: "03",
+    title: "Contract",
+    body: "Attach the agreements behind the split. Every document is SHA-256 hashed — an immutable chain of title.",
+    href: "/works",
+    label: "Contracts",
+  },
+  {
+    n: "04",
+    title: "Seal",
+    body: "Every contributor signs from their own phone. Each signature is hash-anchored the moment it lands.",
+    href: "/splits",
+    label: "Split sheets",
+  },
+  {
+    n: "05",
+    title: "Prove & recover",
+    body: "A public verify link for the agreement, and SoundBridge reconciliation to find the money you're owed.",
+    href: "/recovery",
+    label: "Recovery",
+  },
+]
+
+const features = [
+  {
+    icon: Radar,
+    title: "Royalty finder",
+    body: "Live registry lookups by artist, title, or ISRC. See what the world has on file for your recordings.",
+    href: "/finder",
+  },
+  {
+    icon: ScrollText,
+    title: "Works & contracts",
+    body: "A catalog keyed by ISRC with contributors, shares, recoupment, and hashed contract documents.",
+    href: "/works",
+  },
+  {
+    icon: PenTool,
+    title: "Digital Handshake",
+    body: "Split sheets signed by every contributor, sealed into SHA-256 anchors. No signatures, no seal.",
+    href: "/splits",
+  },
+  {
+    icon: FileCheck2,
+    title: "Public verification",
+    body: "Anyone — a label, a lawyer, a PRO — can check a sealed agreement from its hash or session code.",
+    href: "/verify",
+  },
+  {
+    icon: ShieldCheck,
+    title: "SoundBridge recovery",
+    body: "Upload distributor statements. Every row reconciled against your registry, every gap priced.",
+    href: "/recovery",
+  },
+  {
+    icon: Fingerprint,
+    title: "UMO evidence packages",
+    body: "Export any work as a Universal Music Object: attribution, rules, provenance, one canonical hash.",
+    href: "/works",
+  },
+]
+
+const navLinks = [
+  { href: "/finder", label: "Finder" },
+  { href: "/works", label: "Works" },
+  { href: "/splits", label: "Splits" },
+  { href: "/recovery", label: "Recovery" },
+]
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-      <Navigation />
+    <div className="min-h-screen bg-neutral-950 text-neutral-100">
+      {/* Nav */}
+      <header className="border-b border-neutral-800">
+        <nav
+          aria-label="Main"
+          className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4"
+        >
+          <Link href="/" className="text-sm font-black uppercase tracking-[0.2em]">
+            Sound<span className="text-neutral-400">Protocol</span>
+          </Link>
+          <div className="hidden items-center gap-6 sm:flex">
+            {navLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="text-xs font-medium uppercase tracking-widest text-neutral-400 transition hover:text-white"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/verify"
+            className="rounded-full bg-white px-4 py-2 text-[11px] font-black uppercase tracking-widest text-neutral-950 transition hover:bg-neutral-300"
+          >
+            Verify →
+          </Link>
+        </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section className="container py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-            Get Your Royalties in <span className="text-primary">Days</span>
-          </h1>
-          <p className="mt-6 text-lg" style={{ color: 'black' }}>
-            SMPT accelerates music royalty payments from 90 days to 0-2 days. 
-            Built for artists, labels, and PROs with enterprise-grade compliance.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-4 justify-center">
-            <Button size="lg" asChild>
-              <Link href="/signup">Start Free Trial</Link>
-            </Button>
-            <div className="flex flex-wrap gap-4 justify-center mt-4">
-              <Button asChild size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-4 rounded-xl font-bold text-lg">
-                <Link href="/demo">
-                  <Rocket className="h-5 w-5 mr-2" />
-                  View Live Demo
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-6 pb-20 pt-24">
+        <p className="text-[11px] font-black uppercase tracking-[0.3em] text-neutral-500">
+          The protocol layer for music creation
+        </p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+          Your music. Your splits.
+          <br />
+          <span className="text-neutral-400">Sealed, provable, paid.</span>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-400">
+          SoundProtocol turns a track into a verifiable object: who made it, who gets
+          what, which contract says so — signed by everyone, hashed at the moment of
+          agreement, and checkable by anyone.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Link
+            href="/splits"
+            className="inline-flex items-center gap-2 rounded-sm bg-white px-8 py-4 text-xs font-black uppercase tracking-widest text-neutral-950 transition hover:bg-neutral-300"
+          >
+            Seal a split <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <Link
+            href="/finder"
+            className="inline-flex items-center gap-2 rounded-sm border border-neutral-700 px-8 py-4 text-xs font-black uppercase tracking-widest text-white transition hover:border-neutral-400"
+          >
+            Find your royalties
+          </Link>
+        </div>
+        <p className="mt-8 text-xs text-neutral-500">
+          Verify it. Don&apos;t trust it. — every seal on this platform resolves at{" "}
+          <Link href="/verify" className="underline decoration-neutral-700 underline-offset-4 hover:text-neutral-300">
+            sp.usesmpt.com/verify
+          </Link>
+        </p>
+      </section>
+
+      {/* Pipeline steps */}
+      <section aria-labelledby="pipeline" className="border-y border-neutral-800 bg-neutral-900/40">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 id="pipeline" className="text-[11px] font-black uppercase tracking-[0.3em] text-neutral-500">
+            How the pipeline runs
+          </h2>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-sm border border-neutral-800 bg-neutral-800 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((s) => (
+              <li key={s.n} className="bg-neutral-950 p-6">
+                <span className="font-mono text-xs text-neutral-600">{s.n}</span>
+                <h3 className="mt-2 font-bold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{s.body}</p>
+                <Link
+                  href={s.href}
+                  className="mt-4 inline-block text-[11px] font-bold uppercase tracking-widest text-neutral-500 transition hover:text-white"
+                >
+                  {s.label} →
                 </Link>
-              </Button>
-              <a 
-                href="/upload" 
-                className="px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl font-bold text-lg hover:opacity-90"
-              >
-                🚀 Get Started
-              </a>
-              <Link 
-                href="/marketplace" 
-                className="inline-flex items-center gap-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-opacity shadow-lg hover:shadow-xl"
-              >
-                <span>🛒</span>
-                <span>Explore Marketplace</span>
-              </Link>
-            </div>
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="container py-16">
-        <h2 className="text-3xl font-bold text-center mb-12">Built for the Music Industry</h2>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-blue-100 flex items-center justify-center mb-4">
-                <Zap className="h-6 w-6 text-blue-600" />
-              </div>
-              <CardTitle>Instant Payments</CardTitle>
-              <CardDescription>
-                90-day wait becomes 0-2 days with optional instant access
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-green-100 flex items-center justify-center mb-4">
-                <DollarSign className="h-6 w-6 text-green-600" />
-              </div>
-              <CardTitle>Unified Dashboard</CardTitle>
-              <CardDescription>
-                All royalties in one place: PROs, streaming, sync, and more
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center mb-4">
-                <Shield className="h-6 w-6 text-purple-600" />
-              </div>
-              <CardTitle>Audit-Ready</CardTitle>
-              <CardDescription>
-                Automatic CIS/tax reporting and immutable audit trails
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-orange-100 flex items-center justify-center mb-4">
-                <BarChart className="h-6 w-6 text-orange-600" />
-              </div>
-              <CardTitle>Real-Time Analytics</CardTitle>
-              <CardDescription>
-                Track earnings as they happen, not quarterly
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          {/* Marketplace Feature Card */}
-          <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 border border-purple-200 flex flex-col justify-between">
-            <div>
-              <div className="text-4xl mb-4">🛒</div>
-              <h3 className="text-xl font-bold mb-3">Direct-to-Fan Marketplace</h3>
-              <p className="text-gray-600 mb-4">
-                Sell beats, samples, NFTs, and subscriptions directly to fans. Keep 90% of every sale.
-              </p>
-            </div>
-            <a 
-              href="/marketplace" 
-              className="inline-flex items-center gap-2 text-purple-600 font-bold hover:text-purple-800"
+      {/* Features */}
+      <section aria-labelledby="features" className="mx-auto max-w-6xl px-6 py-20">
+        <h2 id="features" className="text-2xl font-bold tracking-tight">
+          Everything on this page is live
+        </h2>
+        <p className="mt-2 max-w-xl text-neutral-400">
+          No mockups, no coming-soon screenshots. Every card links to the working tool.
+        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => (
+            <Link
+              key={f.title}
+              href={f.href}
+              className="group rounded-sm border border-neutral-800 p-6 transition hover:border-neutral-500"
             >
-              Start Selling →
-            </a>
-          </div>
-        </div>
-        {/* Add this in features section */}
-        <div className="mt-16">
-          <h2 className="text-3xl font-bold text-center mb-12">Advanced Infrastructure</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center p-6 border rounded-xl hover:shadow-lg transition-shadow">
-              <div className="text-4xl mb-4">⚡</div>
-              <h3 className="text-xl font-bold mb-3">Pipeline Dashboard</h3>
-              <p className="text-gray-600 mb-4">
-                Real-time monitoring of our triple-redundant storage system
-              </p>
-              <Link 
-                href="/infrastructure" 
-                className="inline-flex items-center text-blue-600 hover:text-blue-800"
-              >
-                View Pipeline Dashboard
-                <span className="ml-2">→</span>
-              </Link>
-            </div>
-            {/* Other features... */}
-          </div>
+              <f.icon className="h-5 w-5 text-neutral-400" aria-hidden />
+              <h3 className="mt-4 font-bold group-hover:text-white">{f.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-400">{f.body}</p>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="container py-16">
-        <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-blue-50">
-          <CardContent className="pt-12 pb-12">
-            <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-4">Ready to Accelerate Your Royalties?</h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                Join PROs, labels, and artists who are already using SoundProtocol to get paid faster.
+      {/* Creator Shield */}
+      <section aria-labelledby="shield" className="border-t border-neutral-800 bg-neutral-900/40">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.3em] text-neutral-500">
+                Creator Shield
               </p>
-              <Button size="lg" className="gap-2">
-                <Zap className="h-4 w-4" />
-                Start Free Pilot
-              </Button>
+              <h2 id="shield" className="mt-4 text-3xl font-bold tracking-tight">
+                Seal your track before you upload it.
+              </h2>
+              <p className="mt-4 leading-relaxed text-neutral-400">
+                False copyright claims hit small creators every day — someone else claims
+                your upload, and the platform believes them by default. SoundProtocol
+                can&apos;t stop a bogus claim from being filed. It makes sure you win the
+                dispute: your seal predates their claim, your chain of title carries real
+                signatures from real contributors, and your verify link is evidence a
+                platform, label, or lawyer can check in seconds.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link
+                  href="/works/new"
+                  className="rounded-sm bg-white px-6 py-3 text-xs font-black uppercase tracking-widest text-neutral-950 transition hover:bg-neutral-300"
+                >
+                  Register a work
+                </Link>
+                <Link
+                  href="/splits"
+                  className="rounded-sm border border-neutral-700 px-6 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:border-neutral-400"
+                >
+                  Start a session
+                </Link>
+              </div>
             </div>
-          </CardContent>
-        </Card>
+            <div className="flex justify-center" aria-hidden>
+              <div className="flex h-56 w-56 items-center justify-center rounded-full border border-neutral-700 bg-neutral-950">
+                <div className="flex h-40 w-40 flex-col items-center justify-center rounded-full border border-neutral-800 text-center">
+                  <Fingerprint className="h-12 w-12 text-neutral-300" strokeWidth={1.25} />
+                  <p className="mt-3 px-4 text-[9px] font-black uppercase leading-tight tracking-[0.2em] text-neutral-500">
+                    SMPT Certified
+                    <br />
+                    Verification &amp; Audit
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t py-8">
-        <div className="container flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center gap-2 mb-4 md:mb-0">
-            <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center">
-              <span className="text-xs font-bold text-white">SP</span>
-            </div>
-            <span className="font-semibold">SoundProtocol</span>
-          </div>
-          <div className="text-sm text-muted-foreground">
-            © 2024 SoundProtocol. Built for the music industry.
+      <footer className="border-t border-neutral-800">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs text-neutral-500">
+          <p>
+            SoundProtocol · Layer 5 of the{" "}
+            <a href="https://usesmpt.com" className="underline decoration-neutral-700 underline-offset-4 hover:text-neutral-300">
+              SMPT royalty ecosystem
+            </a>
+          </p>
+          <div className="flex gap-6">
+            <a href="https://btb.usesmpt.com" className="transition hover:text-neutral-300">
+              BlessTheBeat
+            </a>
+            <Link href="/verify" className="transition hover:text-neutral-300">
+              Verify a seal
+            </Link>
+            <Link href="/recovery" className="transition hover:text-neutral-300">
+              Recovery
+            </Link>
           </div>
         </div>
       </footer>
     </div>
-  );
+  )
 }
