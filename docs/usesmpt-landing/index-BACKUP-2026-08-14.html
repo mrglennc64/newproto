@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>End‑to‑End Royalty Intelligence Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <style>
+    :root { --bg-primary: #020617; --bg-surface: #0F172A; --border-color: #1E293B; --text-primary: #F1F5F9; --text-secondary: #94A3B8; --accent: #06B6D4; --accent-light: #67E8F9; --smpt-accent: #3B82F6; --smpt-cyan: #06B6D4; --smpt-ice: #67E8F9; --verseiq-accent: #22C55E; --verseiq-emerald: #10B981; --verseiq-lime: #84CC16; --trp-accent: #A855F7; --trp-warning: #FACC15; --trp-critical: #EF4444; --heyroya-accent: #F97316; --heyroya-amber: #FBBF24; --heyroya-gold: #FDE68A; --success: #22C55E; --warning: #FBBF24; --error: #EF4444; --info: #60A5FA; --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+*, ::before, ::after { box-sizing: border-box; margin: 0px; padding: 0px; }
+html { scroll-behavior: smooth; }
+body { font-family: Satoshi, -apple-system, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: "Clash Display", sans-serif; font-weight: 600; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1200px; margin: 0px auto; padding: 0px 24px; }
+header { position: fixed; top: 0px; left: 0px; right: 0px; z-index: 1000; padding: 20px 0px; background: transparent; transition: var(--transition); }
+header.scrolled { background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color); }
+header .container { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: "Clash Display", sans-serif; font-size: 1.5rem; font-weight: 700; background-clip: text; -webkit-text-fill-color: transparent; }
+nav { display: flex; gap: 36px; }
+nav a { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
+nav a:hover { color: var(--text-primary); }
+.btn { padding: 12px 24px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; transition: var(--transition); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: var(--bg-primary); }
+.btn-primary:hover { transform: scale(1.03); box-shadow: rgba(6, 182, 212, 0.35) 0px 0px 30px; }
+.btn-secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.mobile-toggle span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; }
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 120px 0px 80px; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0px; background: var(--bg-primary); }
+#particles-js { position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; }
+.hero-content { position: relative; z-index: 1; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-light); margin-bottom: 28px; }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-light); }
+.hero h1 { font-size: 3.75rem; margin-bottom: 20px; max-width: 700px; }
+.hero p { font-size: 1.125rem; color: var(--text-secondary); max-width: 560px; margin-bottom: 36px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+section { padding: 90px 0px; }
+.section-header { margin-bottom: 48px; }
+.section-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-light); margin-bottom: 14px; }
+.section-title { font-size: 2.25rem; margin-bottom: 14px; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); max-width: 620px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 18px; padding: 28px; transition: var(--transition); display: block; text-decoration: none; color: inherit; }
+.card:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.35); box-shadow: rgba(0, 0, 0, 0.4) 0px 24px 50px, rgba(59, 130, 246, 0.08) 0px 0px 50px; }
+.card-label { font-family: "JetBrains Mono", monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-light); margin-bottom: 14px; }
+.card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+.card-sub { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.65; }
+.card-list { list-style: none; }
+.card-list li { font-size: 0.85rem; padding: 9px 0px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px; }
+.card-list li:last-child { border-bottom: none; }
+.card-list li::before { content: "→"; color: var(--accent-light); font-size: 0.7rem; }
+.card-tag { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5; }
+.card-output { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color); font-family: "JetBrains Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-light); line-height: 1.5; }
+.card-output strong { color: var(--text-primary); font-weight: 500; margin-right: 6px; }
+.who-footnote { margin-top: 24px; font-size: 0.9rem; color: var(--text-secondary); }
+.pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid var(--border-color); color: var(--text-secondary); margin-bottom: 16px; }
+.pipeline { margin-top: 40px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 20px; padding: 36px; font-size: 12px; }
+.pipeline-title { font-size: 1.1rem; font-weight: 600; text-align: center; margin-bottom: 32px; }
+.pipeline-steps { display: flex; justify-content: space-between; position: relative; }
+.pipeline-steps::before { content: ""; position: absolute; top: 22px; left: 70px; right: 70px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--violet), var(--accent)); }
+.pipeline-step { display: flex; flex-direction: column; align-items: center; flex: 1 1 0%; text-align: center; position: relative; z-index: 1; font-size: 12px; }
+.step-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-primary); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1rem; margin-bottom: 14px; transition: var(--transition); }
+.pipeline-step:hover .step-icon { background: var(--accent); }
+.step-label { font-size: 0.8rem; font-weight: 500; }
+.roles-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.role-tag { padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-secondary); transition: var(--transition); }
+.role-tag:hover { border-color: var(--accent); color: var(--accent); }
+.cta-section { text-align: center; padding: 110px 0px; }
+.cta-section h2 { font-size: 2.5rem; margin-bottom: 16px; }
+.cta-section p { font-size: 1.1rem; color: var(--text-secondary); max-width: 520px; margin: 0px auto 36px; }
+footer { background: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 70px 0px 30px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; max-width: 300px; }
+.footer-col h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 22px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 0.85rem; color: var(--text-secondary); transition: var(--transition); }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid var(--border-color); padding-top: 24px; text-align: center; font-size: 0.8rem; color: var(--text-secondary); }
+@media (max-width: 1280px) {
+  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.4rem; }
+  .grid-3, .grid-2, .grid-5 { grid-template-columns: 1fr; }
+  .pipeline-steps { flex-direction: column; gap: 28px; }
+  .pipeline-steps::before { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  nav { position: fixed; top: 0px; right: -100%; width: 260px; height: 100vh; background: var(--bg-surface); flex-direction: column; padding: 80px 28px 28px; gap: 20px; border-left: 1px solid var(--border-color); transition: var(--transition); }
+  nav.active { right: 0px; }
+  nav a { color: var(--text-primary); }
+  .mobile-toggle { display: flex; }
+}
+
+
+
+
+  </style>
+</head>
+<body>
+  <!-- ...existing content above... -->
+  <header id="header">
+    <div class="container">
+      <a href="index.html" class="logo">RoyaltyEcosystem</a>
+      <nav id="nav"></nav>
+      <a href="index.html#products" class="btn btn-primary">View Platform Breakdown</a>
+      <div class="mobile-toggle" id="mobile-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-bg">
+      <div id="particles-js"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <img src="SMPTlogo1.png" alt="SMPT — Secured Music Protocol Technology" style="display:block;width:140px;height:auto;margin-bottom:24px;">
+        <div class="badge">The Royalty Pipeline</div>
+        <h1>The Royalty Pipeline, Rebuilt for Accuracy</h1>
+        <p style="max-width:900px;">A continuous, file‑based pipeline for catalog validation, metadata correction, catalog intelligence, forensic audits, and cryptographic verification.</p>
+        <div class="hero-cta">
+          <a href="index.html#products" class="btn btn-primary">Explore the ecosystem</a>
+          <a href="index.html#products" class="btn btn-secondary">View platform breakdown</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="products">
+    <div class="container" style="max-width:1360px;">
+      <div class="section-header">
+        <div class="section-kicker">The Pipeline</div>
+        <h2 class="section-title">The Royalty Intelligence Pipeline</h2>
+        <p class="section-sub">A continuous, file‑based workflow designed for publishers, labels, managers, attorneys, and rights organizations. Each layer solves one part of the accuracy problem — without integrations, system access, or data fragmentation.</p>
+      </div>
+      <div class="grid-5">
+        <a href="kataloghub.html" class="card">
+          <div class="pill">Layer 1 · Catalog Validation</div>
+          <div class="card-title">Kataloghub</div>
+          <div class="card-tag">The starting point for every catalog.</div>
+          <ul class="card-list">
+            <li>Validate CSV structure</li>
+            <li>Detect missing identifiers</li>
+            <li>Highlight format inconsistencies</li>
+            <li>Export clean underlag for correction</li>
+            <li>Prepare for HeyRoya and CWR workflows</li>
+          </ul>
+          <div class="card-output"><strong>Output</strong>A validated catalog ready for correction.</div>
+        </a>
+        <a href="heyroya.html" class="card">
+          <div class="pill">Layer 2 · Metadata Correction</div>
+          <div class="card-title">HeyRoya</div>
+          <div class="card-tag">A correction layer for publishers working with file‑based workflows.</div>
+          <ul class="card-list">
+            <li>Normalize metadata</li>
+            <li>Correct identifiers</li>
+            <li>Resolve share inconsistencies</li>
+            <li>Prepare CWR‑ready exports</li>
+            <li>No integrations, no system access</li>
+          </ul>
+          <div class="card-output"><strong>Output</strong>A corrected catalog aligned with CISAC standards.</div>
+        </a>
+        <a href="verseiq.html" class="card">
+          <div class="pill">Layer 3 · Catalog Intelligence</div>
+          <div class="card-title">VerseIQ</div>
+          <div class="card-tag">A comparison engine for artists, managers, and labels.</div>
+          <ul class="card-list">
+            <li>DSP vs registration comparison</li>
+            <li>ISRC mismatch detection</li>
+            <li>Orphan recording identification</li>
+            <li>Catalog health scoring</li>
+            <li>Publisher‑ready comparison reports</li>
+          </ul>
+          <div class="card-output"><strong>Output</strong>A verified view of what is registered vs what is streaming.</div>
+        </a>
+        <a href="traproyaltiespro.html" class="card">
+          <div class="pill">Layer 4 · Forensic Audit</div>
+          <div class="card-title">TrapRoyaltiesPro</div>
+          <div class="card-tag">A forensic layer for attorneys and rights specialists.</div>
+          <ul class="card-list">
+            <li>Historical leakage detection</li>
+            <li>PRO/CMO mismatch analysis</li>
+            <li>Performer registration gaps</li>
+            <li>Unmatched claimant records</li>
+            <li>Attorney‑ready audit documentation</li>
+          </ul>
+          <div class="card-output"><strong>Output</strong>Evidence of missing royalties and registration gaps.</div>
+        </a>
+        <a href="index.html#" class="card">
+          <div class="pill">Layer 5 · Cryptographic Verification</div>
+          <div class="card-title">SMPT</div>
+          <div class="card-tag">A neutral verification layer that produces cryptographic evidence packages for every catalog state.</div>
+          <ul class="card-list">
+            <li>Evidence‑based verification</li>
+            <li>Immutable audit trail</li>
+            <li>Neutral, publisher‑safe infrastructure</li>
+            <li>No data sharing without consent</li>
+            <li>Independent verification of metadata states</li>
+            <li>Verify evidence at verify.heyroya.se</li>
+          </ul>
+          <div class="card-output"><strong>Output</strong>A verifiable, timestamped evidence package.</div>
+        </a>
+      </div>
+      <div class="pipeline">
+        <div class="pipeline-title">One Continuous Workflow</div>
+        <p style="text-align:center;color:var(--text-secondary);font-size:0.95rem;margin-bottom:28px;max-width:760px;margin-left:auto;margin-right:auto;">
+          Catalogs enter through Kataloghub for validation, move into HeyRoya for correction, are compared against DSP data in VerseIQ, audited for historical leakage in TrapRoyaltiesPro, and verified end‑to‑end by SMPT.
+        </p>
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <div class="step-icon">📊</div>
+            <div class="step-label">Kataloghub — Validate</div>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-icon">✏️</div>
+            <div class="step-label">HeyRoya — Correct</div>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-icon">⚡</div>
+            <div class="step-label">VerseIQ — Compare</div>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-icon">🔍</div>
+            <div class="step-label">TrapRoyaltiesPro — Audit</div>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-icon">🔐</div>
+            <div class="step-label">SMPT — Verify</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who-it-serves">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Who It's For</div>
+        <h2 class="section-title">Built for Every Royalty Stakeholder</h2>
+      </div>
+      <div class="roles-grid">
+        <span class="role-tag">Artists</span>
+        <span class="role-tag">Managers</span>
+        <span class="role-tag">Labels</span>
+        <span class="role-tag">Publishers</span>
+        <span class="role-tag">Attorneys</span>
+        <span class="role-tag">Royalty Auditors</span>
+        <span class="role-tag">CMOs & PROs</span>
+        <span class="role-tag">Distributors</span>
+      </div>
+      <p class="who-footnote">Each role gets the view they need — without fragmenting the underlying data.</p>
+    </div>
+  </section>
+
+  <section id="why-it-matters">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Why It Matters</div>
+        <h2 class="section-title">Real outcomes, not abstractions.</h2>
+      </div>
+      <ul class="card-list" style="max-width:560px;">
+        <li>Fewer disputes</li>
+        <li>Faster registrations</li>
+        <li>Higher royalty capture</li>
+        <li>Evidence‑based accuracy</li>
+        <li>Neutral verification</li>
+        <li>Publisher‑safe workflows</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>The royalty pipeline, end to end.</h2>
+      <p>Validation, correction, comparison, audit, and verification — in one workflow.</p>
+      <div class="hero-cta" style="justify-content:center;">
+        <a href="ecosystem.html" class="btn btn-primary">See the full pipeline →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom: 16px;">RoyaltyEcosystem</div>
+          <p>One pipeline for catalog validation, correction, comparison, audit, and verification.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="kataloghub.html">Kataloghub</a></li>
+            <li><a href="heyroya.html">HeyRoya</a></li>
+            <li><a href="verseiq.html">VerseIQ</a></li>
+            <li><a href="traproyaltiespro.html">TrapRoyaltiesPro</a></li>
+            <li><a href="landing.html">SMPT</a></li>
+            <li><a href="ecosystem.html">Ecosystem</a></li>
+            <li><a href="docs.html">Docs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about-contact.html">About</a></li>
+            <li><a href="mailto:info@usesmpt.com">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@usesmpt.com">info@usesmpt.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Royalty Ecosystem. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ...existing content below... -->
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50));
+
+    const toggle = document.getElementById('mobile-toggle');
+    const nav = document.getElementById('nav');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+    nav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => nav.classList.remove('active')));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Particles.js
+    particlesJS('particles-js', {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#06B6D4" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": false },
+        "size": { "value": 3, "random": true },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#06B6D4",
+          "opacity": 0.6,
+          "width": 1.2
+        },
+        "move": {
+          "enable": true,
+          "speed": 2,
+          "direction": "none",
+          "random": false,
+          "straight": false,
+          "out_mode": "out"
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "grab": { "distance": 140, "line_linked": { "opacity": 1 } },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
+</body>
+</html>
