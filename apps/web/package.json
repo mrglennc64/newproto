@@ -12,6 +12,7 @@
     "@core/db": "*",
     "@core/handshake": "*",
     "@core/pdf": "*",
+    "@core/scanner": "*",
     "@core/soundbridge": "*",
     "@core/umo": "*",
     "@fortawesome/free-regular-svg-icons": "^7.1.0",

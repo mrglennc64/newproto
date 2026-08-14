@@ -226,6 +226,21 @@ model ReconciliationIssue {
 }
 
 // ---------------------------------------------------------------------------
+// Royalty finder scans (Phase 3 — registry lookups)
+// ---------------------------------------------------------------------------
+
+model RoyaltyScan {
+  id        String   @id @default(cuid())
+  artist    String
+  title     String
+  isrc      String?
+  status    String   @default("complete") // complete | partial | failed
+  sources   String // JSON: per-source status (musicbrainz ok, ascap/bmi unavailable, …)
+  results   String // JSON: recordings, ISRCs, release data
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
 // Generated documents (PDFs) for either flow
 // ---------------------------------------------------------------------------
 
