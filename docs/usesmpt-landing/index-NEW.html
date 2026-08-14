@@ -9,21 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ground: #0a0a0a;
-      --panel: #111214;
-      --line: #26282b;
-      --line-soft: #1a1c1e;
-      --ink: #f5f5f4;
-      --ink-dim: #a3a3a0;
-      --ink-faint: #6b6b68;
+      --bg-primary: #020617;
+      --bg-surface: #0F172A;
+      --border-color: #1E293B;
+      --accent: #06B6D4;
+      --accent-light: #67E8F9;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-faint: #64748B;
       --display: 'Clash Display', sans-serif;
       --body: 'Satoshi', sans-serif;
       --mono: 'JetBrains Mono', monospace;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: var(--ground);
-      color: var(--ink);
+      background: var(--bg-primary);
+      color: var(--text-primary);
       font-family: var(--body);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -32,111 +33,113 @@
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
     .micro {
       font-size: 11px; font-weight: 700; letter-spacing: 0.3em;
-      text-transform: uppercase; color: var(--ink-faint);
+      text-transform: uppercase; color: var(--text-faint);
     }
 
     /* Nav */
-    header { border-bottom: 1px solid var(--line-soft); }
+    header { border-bottom: 1px solid var(--border-color); position: relative; z-index: 2; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(6px); }
     nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
     .wordmark { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; }
-    .wordmark span { color: var(--ink-dim); }
+    .wordmark span { color: var(--accent-light); }
     .nav-links { display: flex; gap: 28px; }
     .nav-links a {
       font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--ink-dim); transition: color .2s;
+      color: var(--text-secondary); transition: color .2s;
     }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent-light); }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 14px 30px; border-radius: 2px; transition: all .2s; cursor: pointer;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+      padding: 13px 28px; border-radius: 999px; transition: all .2s; cursor: pointer;
     }
-    .btn-solid { background: var(--ink); color: var(--ground); }
-    .btn-solid:hover, .btn-solid:focus-visible { background: #cfcfcc; }
-    .btn-line { border: 1px solid #3f4144; color: var(--ink); }
-    .btn-line:hover, .btn-line:focus-visible { border-color: #8a8c8f; }
-    .btn-pill { border-radius: 999px; padding: 9px 18px; }
-    a:focus-visible { outline: 2px solid var(--ink-dim); outline-offset: 3px; }
+    .btn-solid { background: var(--accent); color: #04141a; }
+    .btn-solid:hover, .btn-solid:focus-visible { background: var(--accent-light); }
+    .btn-line { border: 1px solid #334155; color: var(--text-primary); }
+    .btn-line:hover, .btn-line:focus-visible { border-color: var(--accent); color: var(--accent-light); }
+    .btn-pill { padding: 9px 18px; font-size: 11px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* Hero */
-    .hero { padding: 96px 0 80px; }
+    /* Hero with particles */
+    .hero { position: relative; overflow: hidden; }
+    #particles-js { position: absolute; inset: 0; z-index: 0; }
+    .hero-content { position: relative; z-index: 1; padding: 90px 0 96px; }
+    .hero img.seal { display: block; width: 120px; height: auto; margin-bottom: 26px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--accent-light); border-radius: 999px; padding: 7px 16px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .hero h1 {
       font-family: var(--display); font-weight: 600; letter-spacing: -0.01em;
-      font-size: clamp(38px, 6.5vw, 64px); line-height: 1.08; margin-top: 18px; max-width: 760px;
+      font-size: clamp(38px, 6.5vw, 62px); line-height: 1.1; margin-top: 22px; max-width: 780px;
     }
-    .hero h1 span { color: var(--ink-dim); }
-    .hero .lede { margin-top: 24px; max-width: 560px; font-size: 18px; color: var(--ink-dim); }
-    .hero .ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
-    .hero .verify-note { margin-top: 32px; font-size: 12px; color: var(--ink-faint); }
-    .hero .verify-note a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
-    .hero .verify-note a:hover { color: var(--ink-dim); }
+    .hero h1 span { color: var(--accent-light); }
+    .hero .lede { margin-top: 22px; max-width: 620px; font-size: 18px; color: var(--text-secondary); }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 38px; }
+    .hero .verify-note { margin-top: 30px; font-size: 12.5px; color: var(--text-faint); }
+    .hero .verify-note a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #334155; }
+    .hero .verify-note a:hover { color: var(--accent-light); }
 
     /* Pipeline */
-    .band { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: #0d0e10; }
+    .band { border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.45); position: relative; z-index: 1; }
     .band-inner { padding: 64px 0; }
     ol.steps {
       list-style: none; margin-top: 32px;
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
-      background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden;
+      background: var(--border-color); border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden;
     }
-    ol.steps li { background: var(--ground); padding: 24px; }
-    ol.steps .n { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
+    ol.steps li { background: var(--bg-primary); padding: 24px; }
+    ol.steps .n { font-family: var(--mono); font-size: 12px; color: var(--accent); }
     ol.steps h3 { font-family: var(--display); font-size: 17px; font-weight: 600; margin-top: 8px; }
-    ol.steps p { font-size: 13.5px; color: var(--ink-dim); margin-top: 8px; }
+    ol.steps p { font-size: 13.5px; color: var(--text-secondary); margin-top: 8px; }
     ol.steps a {
       display: inline-block; margin-top: 14px;
       font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--ink-faint); transition: color .2s;
+      color: var(--text-faint); transition: color .2s;
     }
-    ol.steps a:hover, ol.steps a:focus-visible { color: var(--ink); }
+    ol.steps a:hover, ol.steps a:focus-visible { color: var(--accent-light); }
 
     /* Features */
     .features { padding: 80px 0; }
     .features h2 { font-family: var(--display); font-size: 28px; font-weight: 600; }
-    .features .sub { margin-top: 8px; max-width: 520px; color: var(--ink-dim); }
+    .features .sub { margin-top: 8px; max-width: 540px; color: var(--text-secondary); }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
     .card {
-      display: block; border: 1px solid var(--line); border-radius: 2px; padding: 24px;
-      transition: border-color .2s;
+      display: block; background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 24px; transition: border-color .2s, transform .2s;
     }
-    .card:hover, .card:focus-visible { border-color: #6f7174; }
-    .card h3 { font-family: var(--display); font-size: 17px; font-weight: 600; margin-top: 4px; }
-    .card p { font-size: 14px; color: var(--ink-dim); margin-top: 8px; }
+    .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { font-family: var(--display); font-size: 17px; font-weight: 600; }
+    .card h3::after { content: " →"; color: var(--accent); opacity: 0; transition: opacity .2s; }
+    .card:hover h3::after { opacity: 1; }
+    .card p { font-size: 14px; color: var(--text-secondary); margin-top: 8px; }
 
     /* Shield */
     .shield-inner { padding: 80px 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
     .shield h2 { font-family: var(--display); font-size: clamp(26px, 3.5vw, 34px); font-weight: 600; margin-top: 16px; }
-    .shield p.body { margin-top: 16px; color: var(--ink-dim); }
+    .shield p.body { margin-top: 16px; color: var(--text-secondary); }
     .shield .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-    .seal {
-      width: 230px; height: 230px; margin: 0 auto; border-radius: 50%;
-      border: 1px solid #3f4144; display: flex; align-items: center; justify-content: center; background: var(--ground);
-    }
-    .seal-inner {
-      width: 168px; height: 168px; border-radius: 50%; border: 1px solid var(--line);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px;
-    }
-    .seal-inner svg { width: 46px; height: 46px; stroke: #cfcfcc; }
-    .seal-inner .micro { font-size: 8.5px; letter-spacing: 0.2em; line-height: 1.5; }
+    .shield .seal-img { display: block; width: 250px; max-width: 70%; height: auto; margin: 0 auto; filter: drop-shadow(0 0 40px rgba(6, 182, 212, 0.25)); }
 
     /* Footer */
-    footer { border-top: 1px solid var(--line-soft); }
-    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 32px 0; font-size: 12px; color: var(--ink-faint); }
+    footer { border-top: 1px solid var(--border-color); }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 32px 0; font-size: 12px; color: var(--text-faint); }
     .foot a { transition: color .2s; }
-    .foot a:hover, .foot a:focus-visible { color: var(--ink-dim); }
+    .foot a:hover, .foot a:focus-visible { color: var(--accent-light); }
     .foot .links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .foot .eco a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+    .foot .eco a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #334155; }
 
     @media (max-width: 900px) {
       ol.steps { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: repeat(2, 1fr); }
       .shield-inner { grid-template-columns: 1fr; }
-      .seal { margin-top: 8px; }
     }
     @media (max-width: 560px) {
       .nav-links { display: none; }
       ol.steps, .grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 64px; }
+      .hero-content { padding-top: 56px; }
     }
   </style>
 </head>
@@ -158,8 +161,10 @@
   </header>
 
   <section class="hero">
-    <div class="wrap">
-      <p class="micro">The protocol layer for music creation</p>
+    <div id="particles-js" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <img class="seal" src="SMPTlogo1.png" alt="SMPT — Secured Music Protocol Technology">
+      <span class="badge">The protocol layer for music creation</span>
       <h1>Your music. Your splits.<br><span>Sealed, provable, paid.</span></h1>
       <p class="lede">
         SoundProtocol turns a track into a verifiable object: who made it, who gets what,
@@ -251,7 +256,7 @@
   <section class="band shield" aria-labelledby="shield-h">
     <div class="wrap shield-inner">
       <div>
-        <p class="micro">Creator Shield</p>
+        <p class="micro" style="color: var(--accent-light);">Creator Shield</p>
         <h2 id="shield-h">Seal your track before you upload it.</h2>
         <p class="body">
           False copyright claims hit small creators every day &mdash; someone else claims your
@@ -265,21 +270,8 @@
           <a class="btn btn-line" href="https://sp.usesmpt.com/splits">Start a session</a>
         </div>
       </div>
-      <div class="seal" role="img" aria-label="SMPT Certified Verification and Audit seal">
-        <div class="seal-inner">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
-            <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
-            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
-            <path d="M2 12a10 10 0 0 1 18-6"/>
-            <path d="M2 16h.01"/>
-            <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
-            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
-            <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
-            <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
-          </svg>
-          <p class="micro">SMPT Certified<br>Verification &amp; Audit</p>
-        </div>
+      <div>
+        <img class="seal-img" src="SMPTlogo1.png" alt="SMPT Certified Verification and Audit seal">
       </div>
     </div>
   </section>
@@ -299,5 +291,47 @@
       </div>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    // Same constellation as the rest of usesmpt.com
+    particlesJS('particles-js', {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#06B6D4" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": false },
+        "size": { "value": 3, "random": true },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#06B6D4",
+          "opacity": 0.6,
+          "width": 1.2
+        },
+        "move": {
+          "enable": true,
+          "speed": 2,
+          "direction": "none",
+          "random": false,
+          "straight": false,
+          "out_mode": "out"
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "grab": { "distance": 140, "line_linked": { "opacity": 1 } },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
 </body>
 </html>
