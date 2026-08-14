@@ -126,6 +126,7 @@ export function useWorks() {
           share: c.share,
           email: c.email,
           ipiNumber: c.ipiNumber,
+          pro: (c as any).pro,
         })),
       }),
     })

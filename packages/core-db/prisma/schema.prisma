@@ -156,6 +156,7 @@ model WorkContributor {
   share     Float?
   email     String?
   ipiNumber String?
+  pro       String? // writer's PRO affiliation for CWR (ASCAP | BMI | SESAC | STIM | …)
   status    String   @default("pending") // pending | confirmed
   createdAt DateTime @default(now())
 }

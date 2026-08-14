@@ -151,11 +151,18 @@ export default function WorkDetailPage({ params }: { params: { id: string } }) {
             {work.isrc ? `ISRC ${work.isrc}` : "No ISRC"} {work.iswc ? `· ISWC ${work.iswc}` : ""} · {work.status}
           </p>
         </div>
-        <Button asChild variant="outline">
-          <a href={`/api/works/${work.id}/umo`} download>
-            <Download className="mr-2 h-4 w-4" /> Export UMO
-          </a>
-        </Button>
+        <div className="flex gap-2">
+          <Button asChild variant="outline">
+            <a href={`/api/works/${work.id}/umo`} download>
+              <Download className="mr-2 h-4 w-4" /> Export UMO
+            </a>
+          </Button>
+          <Button asChild variant="outline">
+            <a href={`/api/works/cwr?ids=${work.id}`} download>
+              <FileText className="mr-2 h-4 w-4" /> Export CWR
+            </a>
+          </Button>
+        </div>
       </div>
 
       {error && (

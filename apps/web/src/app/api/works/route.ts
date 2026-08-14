@@ -43,6 +43,7 @@ export async function POST(req: Request) {
           share: typeof c.share === "number" ? c.share : null,
           email: c.email?.trim() || null,
           ipiNumber: c.ipiNumber?.trim() || null,
+          pro: c.pro?.trim()?.toUpperCase() || null,
           status: c.status === "confirmed" ? "confirmed" : "pending",
         })),
       },

@@ -72,6 +72,11 @@ export default function WorksPage() {
         </div>
         
         <div className="flex gap-2">
+          <Button asChild variant="outline">
+            <a href="/api/works/cwr" download>
+              Export CWR
+            </a>
+          </Button>
           <Button asChild>
             <Link href="/works/new">
               <Plus className="h-4 w-4 mr-2" />

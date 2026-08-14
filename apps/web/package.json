@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@core/cwr": "*",
     "@core/db": "*",
     "@core/handshake": "*",
     "@core/pdf": "*",
