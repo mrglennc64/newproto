@@ -9,6 +9,7 @@ Status of the five decisions from the Rebuild Plan (§6). "Default" = what this 
 | 3 | Contract lineage | `SplitManager.sol` (simulator) + `TrapRoyaltiesESeal.sol` (BTB) are canonical, vendored in `contracts/`. `BeatTemplate.sol` kept for the BTB on-chain twin. All `BlessToken.sol` variants PARKED until token plans are real | ASSUMED — confirm |
 | 4 | Database | Share BTB's Supabase project (`rnjqjuszxfrinhxjaogf`) in production; SQLite via Prisma for local dev (inherited from digital-handshake) | ASSUMED — confirm |
 | 5 | Payments v1 | Ledger-only (credits/balances); Stripe or Swish decided later | ASSUMED — confirm |
+| 6 | Publishing operating model | Source doc offers three: (A) direct publisher, (B) tech partner to existing publishers, (C) **hybrid — own US PRO collections + Songtrust partnership for global reach** (doc recommends C for MVP). Atlanta-first: ASCAP publisher ($50) + BMI (free) + CISAC IPI, US-only collection, 10 creators / 10 tracks pilot with BTB Alpha | OPEN — Glenn decides |
 
 ## Lineage (what was consolidated)
 
