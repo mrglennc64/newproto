@@ -175,6 +175,57 @@ model Contract {
 }
 
 // ---------------------------------------------------------------------------
+// Statement ingestion & royalty events (SoundProtocol Phase 3 — SoundBridge)
+// ---------------------------------------------------------------------------
+
+model Statement {
+  id         String                @id @default(cuid())
+  filename   String
+  source     String // distrokid | tunecore | generic-csv | …
+  docHash    String // SHA-256 of the uploaded statement bytes
+  storageUrl String
+  period     String? // e.g. "2026-Q2" or "2026-07"
+  status     String                @default("processed") // processed | failed
+  rowCount   Int                   @default(0)
+  totalAmount Float                @default(0)
+  currency   String                @default("USD")
+  events     RoyaltyEvent[]
+  issues     ReconciliationIssue[]
+  createdAt  DateTime              @default(now())
+}
+
+model RoyaltyEvent {
+  id          String    @id @default(cuid())
+  statementId String
+  statement   Statement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  workId      String? // matched work in the registry, when found
+  isrc        String?
+  trackTitle  String
+  artist      String?
+  store       String? // Spotify, Apple Music, …
+  territory   String?
+  quantity    Int? // streams/units
+  amount      Float
+  currency    String    @default("USD")
+  matchType   String    @default("unmatched") // isrc | title_artist | unmatched
+  createdAt   DateTime  @default(now())
+}
+
+// A gap SoundBridge found while reconciling a statement against the registry.
+model ReconciliationIssue {
+  id          String    @id @default(cuid())
+  statementId String
+  statement   Statement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  workId      String?
+  type        String // unregistered_work | no_sealed_split | shares_incomplete | missing_role | isrc_conflict
+  severity    String    @default("warning") // info | warning | critical
+  detail      String
+  amountAtRisk Float    @default(0)
+  resolved    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+// ---------------------------------------------------------------------------
 // Generated documents (PDFs) for either flow
 // ---------------------------------------------------------------------------
 
